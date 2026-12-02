@@ -52,8 +52,8 @@ window#waybar {
 #custom-tailscale.off { color: @white; }
 #custom-tailscale.on { color: @cyan; }
 
-#cpu { border-top-color: @white; }
-#memory { border-top-color: @white; }
+#custom-cpu { border-top-color: @white; }
+#custom-memory { border-top-color: @white; }
 #custom-wifi { border-top-color: @yellow; }
 #custom-wifi.external { color: @green; }
 #custom-wifi.disconnected { color: @red; border-top-color: @red; }

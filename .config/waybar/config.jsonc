@@ -18,8 +18,8 @@
   ],
   "modules-right": [
     "custom/space",
-    "cpu",
-    "memory",
+    "custom/cpu",
+    "custom/memory",
     "custom/space",
     "custom/monitor",
     "bluetooth",
@@ -104,15 +104,26 @@
     "format": "{:%H:%M}",
     "tooltip-format": "<big>{:%d/%m - %H:%M}</big>\n<tt><small>{calendar}</small></tt>"
   },
-  "cpu": {
-    "interval": 3,
-    "format": "{icon} {usage}",
+  "custom/cpu": {
+    // Scripts instead of the built-in `cpu` and `memory` modules so the
+    // tooltips can list the apps using the most of each, named by what
+    // they run (e.g. eca rather than java, see top.sh). No `interval`:
+    // top.sh loops itself, refreshing every 3 s. `{text}`, not `{}`: waybar
+    // rejects `{}` next to a named field like `{icon}`.
+    "format": "{icon} {text}",
     "format-icons": ["󰻠"],
+    "return-type": "json",
+    "exec": "~/.config/waybar/top.sh cpu",
+    "restart-interval": 5,
+    "tooltip": true,
   },
-  "memory": {
-    "interval": 3,
-    "format": "{icon} {percentage}",
-    "format-icons": ["󰘚"]
+  "custom/memory": {
+    "format": "{icon} {text}",
+    "format-icons": ["󰘚"],
+    "return-type": "json",
+    "exec": "~/.config/waybar/top.sh memory",
+    "restart-interval": 5,
+    "tooltip": true,
   },
   "custom/monitor": {
     "format": "{}",
