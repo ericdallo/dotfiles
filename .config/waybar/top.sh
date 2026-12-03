@@ -146,7 +146,7 @@ function print_names(    pid) {
   scan()
   PROCINFO["sorted_in"] = "@ind_num_asc"
   for (pid in Comm)
-    printf "%s\t%s\t%s\n", pid, app_of(pid), Comm[pid]
+    printf "%d\t%s\t%s\n", pid, app_of(pid), Comm[pid]
   delete PROCINFO["sorted_in"]
 }
 
@@ -206,6 +206,10 @@ function read_cpu(    line, f) {
 
 # Every process's /proc/<pid>/stat: Comm, PPid, Ticks (CPU time, all its
 # threads), Start (start time) and VSize (0 for kernel threads).
+# Processes are keyed by their /proc entry and a slash, "1234/", not by
+# their pid: gawk 5.4 leaks ~40 bytes per element of an array with
+# sparse integer indices, like pids, each time it deletes one, and these
+# arrays are rebuilt at each refresh (a GiB a day).
 function scan(    entry, e, pid, f, line, o, n, p, r) {
   delete Comm
   delete PPid
@@ -214,10 +218,10 @@ function scan(    entry, e, pid, f, line, o, n, p, r) {
   delete VSize
   while ((getline entry < "/proc") > 0) {
     split(entry, e, "/")
-    pid = e[2]
-    if (pid !~ /^[0-9]+$/)
+    if (e[2] !~ /^[0-9]+$/)
       continue
-    f = "/proc/" pid "/stat"
+    pid = e[2] "/"
+    f = "/proc/" pid "stat"
     # "pid (comm) state ppid …": comm may hold spaces and parens, so the
     # fields start after the last ") " (split is twice as fast as a
     # greedy match here).
@@ -225,7 +229,7 @@ function scan(    entry, e, pid, f, line, o, n, p, r) {
       n = split(line, p, "\\) ")
       Comm[pid] = substr(line, o + 1, length(line) - length(p[n]) - o - 2)
       split(p[n], r, " ")
-      PPid[pid] = r[2]
+      PPid[pid] = r[2] "/"
       Ticks[pid] = r[12] + r[13]
       Start[pid] = r[20]
       VSize[pid] = r[21]
@@ -278,7 +282,7 @@ function read_meminfo(    line, w) {
 # Anon, Shmem and SwapKB (kB) of a process; false if it's gone.
 function read_status(pid,    f, line, w, ok) {
   Anon = Shmem = SwapKB = 0
-  f = "/proc/" pid "/status"
+  f = "/proc/" pid "status"
   while ((getline line < f) > 0) {
     ok = 1
     if (line ~ /^(RssAnon|RssShmem|VmSwap):/) {
@@ -334,7 +338,7 @@ function resolve(pid,    n, title, base, name, ppid) {
 function read_argv(pid,    f, a, n) {
   delete Argv
   n = 0
-  f = "/proc/" pid "/cmdline"
+  f = "/proc/" pid "cmdline"
   RS = "\0"
   while ((getline a < f) > 0)
     Argv[++n] = a
@@ -488,7 +492,7 @@ function ns_app(pid, ns,    s, k) {
 # Name of the process's working directory (the project of a dev JVM, or
 # of `electron .`), or fallback when unknown or not a project.
 function cwd_app(pid, fallback,    st, d) {
-  if (stat("/proc/" pid "/cwd", st) < 0 || !("linkval" in st))
+  if (stat("/proc/" pid "cwd", st) < 0 || !("linkval" in st))
     return fallback
   d = st["linkval"]
   sub(/ \(deleted\)$/, "", d)
