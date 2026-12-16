@@ -28,8 +28,8 @@ in
   imports = [
     ../../configuration.nix
     ../../configurations/nubank.nix
-    # A second boot entry running only grog, now that the screen broke.
-    ./grog-station.nix
+    # A second boot entry running only sudox, now that the screen broke.
+    ./sudox-station.nix
     # Hardware quirks from nixos-hardware. No Zenbook UX3405MA-specific
     # module exists upstream yet, so we compose the generic baselines.
     # The bespoke i915.force_probe=7d55 below stays — it targets this

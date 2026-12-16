@@ -42,11 +42,11 @@
     # configuration.nix imports.
     zscaler-docker.url = "git+ssh://git@github.com/nubank/zscaler-docker?ref=master";
 
-    # grog, the home voice assistant: the oled host's second boot entry runs
-    # it (hosts/asus-zenbook-oled/grog-station.nix). Its packages keep grog's
-    # own pinned nixpkgs, the one its tests run on, so no `follows`.
-    # Bump with `nix flake update grog`.
-    grog.url = "github:ericdallo/grog";
+    # sudox, the home voice assistant (grog until December 2026): the oled
+    # host's second boot entry runs it (hosts/asus-zenbook-oled/sudox-station.nix).
+    # Its packages keep sudox's own pinned nixpkgs, the one its tests run on,
+    # so no `follows`. Bump with `nix flake update sudox`.
+    sudox.url = "github:ericdallo/sudox";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }:

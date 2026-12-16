@@ -3,7 +3,7 @@
     "disko": {
       "inputs": {
         "nixpkgs": [
-          "grog",
+          "sudox",
           "nixpkgs"
         ]
       },
@@ -62,25 +62,6 @@
         "owner": "ericdallo",
         "ref": "main",
         "repo": "GlobalProtect-openconnect",
-        "type": "github"
-      }
-    },
-    "grog": {
-      "inputs": {
-        "disko": "disko",
-        "nixpkgs": "nixpkgs"
-      },
-      "locked": {
-        "lastModified": 1793281908,
-        "narHash": "sha256-AKGbfLBSWuEK66p3mRW2EVks7g8AQHsGojXAtVqJCoY=",
-        "owner": "ericdallo",
-        "repo": "grog",
-        "rev": "fd055bd554699e04010f15e3c39a0a8535b762f1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ericdallo",
-        "repo": "grog",
         "type": "github"
       }
     },
@@ -154,16 +135,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791883866,
-        "narHash": "sha256-yvkDdToRZ4IgPc9tSBzzCYJvTLf8n5eE3rgUkpCuD5A=",
+        "lastModified": 1792116957,
+        "narHash": "sha256-EjZqHKObBfIOeHZnMRVV87HB3pPq/WBkmRJWyFxmZu8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a033e66ab94a6bedf2c3d58d93a36319d3cbbbaf",
+        "rev": "f20cd90e28fe0403873f473b29e42662cd86e8c4",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -202,16 +183,16 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1792116957,
-        "narHash": "sha256-EjZqHKObBfIOeHZnMRVV87HB3pPq/WBkmRJWyFxmZu8=",
+        "lastModified": 1791883866,
+        "narHash": "sha256-yvkDdToRZ4IgPc9tSBzzCYJvTLf8n5eE3rgUkpCuD5A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f20cd90e28fe0403873f473b29e42662cd86e8c4",
+        "rev": "a033e66ab94a6bedf2c3d58d93a36319d3cbbbaf",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -236,15 +217,15 @@
       "inputs": {
         "emacs": "emacs",
         "gp-openconnect": "gp-openconnect",
-        "grog": "grog",
         "hardware": "hardware",
         "home-manager": "home-manager",
         "master": "master",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "nixpkgs-kernel": "nixpkgs-kernel",
         "nubank": "nubank",
         "stable": "stable",
+        "sudox": "sudox",
         "zscaler-docker": "zscaler-docker"
       }
     },
@@ -261,6 +242,25 @@
         "owner": "NixOS",
         "ref": "nixos-25.11",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "sudox": {
+      "inputs": {
+        "disko": "disko",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1797455833,
+        "narHash": "sha256-EcmKglDNwCplYWmlE7XpZ3YQTndV19Jf+o8eUhMooQk=",
+        "owner": "ericdallo",
+        "repo": "sudox",
+        "rev": "f417989789b05734ca024be5eead0dbafab2595f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericdallo",
+        "repo": "sudox",
         "type": "github"
       }
     },

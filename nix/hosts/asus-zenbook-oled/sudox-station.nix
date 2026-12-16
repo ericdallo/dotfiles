@@ -1,19 +1,19 @@
-# This notebook as a grog station (github.com/ericdallo/grog), now that its
-# screen is broken: a second boot entry, "NixOS - grog", where it only runs
-# grog, like a grognix. Its skin shows on an HDMI screen whenever one is
+# This notebook as a sudox station (github.com/ericdallo/sudox), now that its
+# screen is broken: a second boot entry, "NixOS - sudox", where it only runs
+# sudox, like a sudonix. Its skin shows on an HDMI screen whenever one is
 # plugged in. The personal system stays as "NixOS - Default".
 #
-# - `reboot-into grog` or `reboot-into personal` boots the other one, once,
+# - `reboot-into sudox` or `reboot-into personal` boots the other one, once,
 #   without having to see GRUB's menu.
-# - Booted into grog, rebuild with `nixos-rebuild boot` (the boot menu) and
-#   then `nixos-rebuild test --specialisation grog` (the running system):
+# - Booted into sudox, rebuild with `nixos-rebuild boot` (the boot menu) and
+#   then `nixos-rebuild test --specialisation sudox` (the running system):
 #   `switch` alone would turn it into the personal system until the next boot,
 #   so it refuses to.
 { config, lib, pkgs, self, ... }:
 
 let
-  name = "grog";
-  # Boot into grog unless told otherwise (`reboot-into personal`, or GRUB's
+  name = "sudox";
+  # Boot into sudox unless told otherwise (`reboot-into personal`, or GRUB's
   # menu).
   stationByDefault = true;
 
@@ -50,7 +50,7 @@ in
   assertions = [{
     # Inside the specialisation, config.specialisation is empty.
     assertion = config.isSpecialisation || builtins.attrNames config.specialisation == [ name ];
-    message = "grog-station.nix: GRUB's default entry 1 is the only specialisation, ${name}.";
+    message = "sudox-station.nix: GRUB's default entry 1 is the only specialisation, ${name}.";
   }];
 
   boot.loader.grub.default = if stationByDefault then 1 else 0;
@@ -66,9 +66,9 @@ in
     };
   };
 
-  # Booted into grog, `switch` to the personal system would stop grog until
+  # Booted into sudox, `switch` to the personal system would stop sudox until
   # the next boot. (Its PATH has no coreutils: no cat.)
-  system.preSwitchChecks.stayOnGrog = ''
+  system.preSwitchChecks.stayOnSudox = ''
     if [ -e /etc/specialisation ] && [ "$(< /etc/specialisation)" = ${name} ] \
       && [ ! -e "$1/etc/specialisation" ] && { [ "$2" = switch ] || [ "$2" = test ]; }; then
       echo "Booted into ${name}, which this would stop. Instead:" >&2
@@ -78,43 +78,43 @@ in
     fi
   '';
 
-  # grog's own user, only logged in on its boot.
-  users.users.grog = {
+  # sudox's own user, only logged in on its boot.
+  users.users.sudox = {
     isNormalUser = true;
-    description = "grog";
+    description = "sudox";
     extraGroups = [ "audio" "networkmanager" ];
     linger = false;
     openssh.authorizedKeys.keys = sshKeys;
   };
-  services.displayManager.sddm.settings.Users.HideUsers = "grog";
+  services.displayManager.sddm.settings.Users.HideUsers = "sudox";
 
   users.users.greg.openssh.authorizedKeys.keys = sshKeys;
 
   specialisation.${name}.configuration = { config, ... }: {
-    imports = [ self.inputs.grog.nixosModules.default ];
+    imports = [ self.inputs.sudox.nixosModules.default ];
 
-    # "NixOS - grog" in GRUB's menu. Should this system install the boot
-    # loader itself (`nixos-rebuild switch --specialisation grog`), it's the
+    # "NixOS - sudox" in GRUB's menu. Should this system install the boot
+    # loader itself (`nixos-rebuild switch --specialisation sudox`), it's the
     # first entry: the default then.
     boot.loader.grub.configurationName = name;
     boot.loader.grub.default = lib.mkForce 0;
     # Which boot this is, for scripts (Makefile, preSwitchChecks).
     environment.etc.specialisation.text = name;
 
-    # The broken built-in screen stays off: grog shows on HDMI, whenever a
+    # The broken built-in screen stays off: sudox shows on HDMI, whenever a
     # screen is plugged in there.
     boot.kernelParams = [ "video=eDP-1:d" ];
 
-    # As on a grognix (github.com/ericdallo/grog, body/grognix). Paid with an
-    # API key in /etc/grog/secrets.env, or a ChatGPT subscription (`grog
+    # As on a sudonix (github.com/ericdallo/sudox, body/sudonix). Paid with an
+    # API key in /etc/sudox/secrets.env, or a ChatGPT subscription (`sudox
     # login`), kept out of this config.
-    services.grog = {
+    services.sudox = {
       enable = true;
-      user = "grog";
-      # Tuned for this Core Ultra 7 155H, measured on it (grog's
+      user = "sudox";
+      # Tuned for this Core Ultra 7 155H, measured on it (sudox's
       # plans/voice.md): Parakeet in fp32 hears more on its own mics (14 of
       # 15 against 12 of 15), for ~2.6 GB more (two of them, with partials),
-      # and with 4 threads it's as fast as int8 with 2. grog's voice, Pocket
+      # and with 4 threads it's as fast as int8 with 2. sudox's voice, Pocket
       # TTS's deep-calm on 24 layers, runs on its 6 performance cores: 0.5 s
       # per second of speech, its first sound in 0.1 s (6 were also the
       # fastest for the 6-layer model, of 2, 4 and 6).
@@ -126,11 +126,11 @@ in
           tts.threads = 6;
         };
       };
-      # The volume, how the machine is doing, and a shell (as grog, who can
+      # The volume, how the machine is doing, and a shell (as sudox, who can
       # use sudo).
       hands.enable = true;
       # Music through its speaker, or a Bluetooth speaker paired with it:
-      # grog-music, its player, in grog's session (grog's body/README.md,
+      # sudox-music, its player, in sudox's session (sudox's body/README.md,
       # "Music").
       music.enable = true;
       # Shown by cage, below, rather than by a desktop session.
@@ -139,11 +139,11 @@ in
         user = null;
       };
       settings.skin.captions = true;
-      # Once nothing happened for a while, grog stays on its screen, dimmed,
-      # rather than going dark (grog's skin/README.md, "Its screen").
+      # Once nothing happened for a while, sudox stays on its screen, dimmed,
+      # rather than going dark (sudox's skin/README.md, "Its screen").
       settings.skin.screenOff = "dim";
-      # Updates when asked (by voice, on its screen, or `grog update`): this
-      # flake with grog's input at the latest push, built as greg, switched
+      # Updates when asked (by voice, on its screen, or `sudox update`): this
+      # flake with sudox's input at the latest push, built as greg, switched
       # to staying in this specialisation.
       update = {
         enable = true;
@@ -153,7 +153,7 @@ in
 
     # Home Assistant, for the lights: NovaDigital's, on Tuya's cloud, which
     # its Tuya integration reaches with the Smart Life app's account (a QR
-    # code). grog turns them on and off through its MCP server (grog's
+    # code). sudox turns them on and off through its MCP server (sudox's
     # brain/README.md, "Home Assistant"). Its page is on port 8123. Without
     # default_config, whose Bluetooth would scan with the adapter the
     # speaker plays through, nor its cloud, cameras, USB and DHCP: only
@@ -175,37 +175,37 @@ in
         mobile_app = { };
         my = { };
         sun = { };
-        # Says where it is on the network, for grog to find it.
+        # Says where it is on the network, for sudox to find it.
         zeroconf = { };
       };
     };
     networking.firewall.allowedTCPPorts = [ 8123 ];
-    # grog-voice, on the same CPU, comes first, as with grog-music.
+    # sudox-voice, on the same CPU, comes first, as with sudox-music.
     systemd.services.home-assistant.serviceConfig.CPUWeight = 50;
 
-    users.users.grog = {
+    users.users.sudox = {
       extraGroups = [ "wheel" ];
-      # Its session (PipeWire, grog-voice, its hands) starts at boot, with or
+      # Its session (PipeWire, sudox-voice, its hands) starts at boot, with or
       # without a screen, and outlives the kiosk's.
       linger = lib.mkForce true;
     };
     security.sudo.extraRules = [{
-      users = [ "grog" ];
+      users = [ "sudox" ];
       commands = [{
         command = "ALL";
         options = [ "NOPASSWD" ];
       }];
     }];
 
-    # Nothing but grog's skin on the screen, logged in as grog: a kiosk.
+    # Nothing but sudox's skin on the screen, logged in as sudox: a kiosk.
     services.cage = {
       enable = true;
-      user = "grog";
+      user = "sudox";
       # pam_systemd gives the session CAP_WAKE_ALARM (ambient), and WebKit's
       # sandbox (bubblewrap) won't start with it: the skin goes without.
-      program = pkgs.writeShellScript "grog-skin-kiosk" ''
+      program = pkgs.writeShellScript "sudox-skin-kiosk" ''
         exec ${pkgs.util-linux}/bin/setpriv --inh-caps=-all --ambient-caps=-all -- \
-          ${lib.getExe config.services.grog.skin.package} ${config.environment.variables.GROG_URL}
+          ${lib.getExe config.services.sudox.skin.package} ${config.environment.variables.SUDOX_URL}
       '';
       # No window decorations; the screen plugged in last shows it; and
       # Ctrl+Alt+F2 still reaches a console.
@@ -224,10 +224,10 @@ in
     services.displayManager.sddm.enable = lib.mkForce false;
     services.xserver.enable = lib.mkForce false;
 
-    # grog speaks and listens through USB audio whenever some is plugged in
+    # sudox speaks and listens through USB audio whenever some is plugged in
     # (the speakerphone), rather than through HDMI or the built-in audio, at
     # 90% to begin with (WirePlumber's default is 40%).
-    services.pipewire.wireplumber.extraConfig."50-grog-audio" = {
+    services.pipewire.wireplumber.extraConfig."50-sudox-audio" = {
       "monitor.alsa.rules" = [{
         matches = [
           { "node.name" = "~alsa_output.usb-.*"; }
@@ -250,17 +250,17 @@ in
     networking.networkmanager.wifi.powersave = false;
 
     # Plugged in for good: it may always turbo. auto-cpufreq's "auto" turns
-    # turbo on only under sustained load, too late for grog's bursts (a
+    # turbo on only under sustained load, too late for sudox's bursts (a
     # second or so to write down what was said, or synthesize a sentence),
     # which then ran at 1.4 GHz: with turbo, Parakeet takes 0.10 s rather
-    # than 0.27 s, and grog's first sentence 0.16 to 0.36 s rather than up
+    # than 0.27 s, and sudox's first sentence 0.16 to 0.36 s rather than up
     # to 0.73 s.
     services.auto-cpufreq.settings.charger.turbo = lib.mkForce "always";
     # But no faster than 2.4 GHz: with its lid closed it gets rid of little
-    # heat, and at full turbo it reached 97-106 °C seconds into grog's
+    # heat, and at full turbo it reached 97-106 °C seconds into sudox's
     # answers, throttling down to 0.4 GHz, so long ones were made slower
     # than they play, and crackled. At 2.4 GHz three long answers back to
-    # back stayed unthrottled, at 0.55 s per second of speech (grog's
+    # back stayed unthrottled, at 0.55 s per second of speech (sudox's
     # plans/voice.md, "Long answers"). Open, it could run faster.
     services.auto-cpufreq.settings.charger.scaling_max_freq = 2400000;
     # common-pc-laptop turns TLP on, which fights auto-cpufreq (see
@@ -293,7 +293,7 @@ in
     services.flatpak.enable = lib.mkForce false;
     services.samba.enable = lib.mkForce false;
     services.samba-wsdd.enable = lib.mkForce false;
-    # It would also run in grog's session, sharing its screen.
+    # It would also run in sudox's session, sharing its screen.
     services.sunshine.enable = lib.mkForce false;
     systemd.user.services.sunshine.enable = lib.mkForce false;
     services.zscaler.enable = lib.mkForce false;
