@@ -42,11 +42,12 @@
     # configuration.nix imports.
     zscaler-docker.url = "git+ssh://git@github.com/nubank/zscaler-docker?ref=master";
 
-    # sudox, the home voice assistant (grog until December 2026): the oled
-    # host's second boot entry runs it (hosts/asus-zenbook-oled/sudox-station.nix).
-    # Its packages keep sudox's own pinned nixpkgs, the one its tests run on,
-    # so no `follows`. Bump with `nix flake update sudox`.
-    sudox.url = "github:ericdallo/sudox";
+    # sauron, the personal assistant for these Linux machines: the oled host's
+    # second boot entry runs it (hosts/asus-zenbook-oled/sauron-station.nix),
+    # and the s14 its desktop (hosts/asus-zenbook-s14/sauron.nix).
+    # Its packages keep sauron's own pinned nixpkgs, the one its tests run on,
+    # so no `follows`. Bump with `nix flake update sauron`.
+    sauron.url = "github:ericdallo/sauron";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }:

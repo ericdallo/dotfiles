@@ -12,7 +12,7 @@ The NixOS configurations of all my machines, as a flake (`flake.nix`).
 | Host               | Machine                                                     |
 | ------------------ | ----------------------------------------------------------- |
 | `gregnix-s14`      | ASUS Zenbook S14 UX5406AA (2026, Panther Lake)              |
-| `gregnix-personal` | ASUS Zenbook 14 OLED UX3405MA (broken screen: sudox station) |
+| `gregnix-personal` | ASUS Zenbook 14 OLED UX3405MA (broken screen: sauron station) |
 | `gregnix-deluxe`   | ASUS ZenBook 3 Deluxe UX490UAR                              |
 
 ## Day to day

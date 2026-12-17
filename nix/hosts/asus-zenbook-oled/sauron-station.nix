@@ -1,19 +1,19 @@
-# This notebook as a sudox station (github.com/ericdallo/sudox), now that its
-# screen is broken: a second boot entry, "NixOS - sudox", where it only runs
-# sudox, like a sudonix. Its skin shows on an HDMI screen whenever one is
+# This notebook as a sauron station (github.com/ericdallo/sauron), now that its
+# screen is broken: a second boot entry, "NixOS - sauron", where it only runs
+# sauron, like a sauronix. Its skin shows on an HDMI screen whenever one is
 # plugged in. The personal system stays as "NixOS - Default".
 #
-# - `reboot-into sudox` or `reboot-into personal` boots the other one, once,
+# - `reboot-into sauron` or `reboot-into personal` boots the other one, once,
 #   without having to see GRUB's menu.
-# - Booted into sudox, rebuild with `nixos-rebuild boot` (the boot menu) and
-#   then `nixos-rebuild test --specialisation sudox` (the running system):
+# - Booted into sauron, rebuild with `nixos-rebuild boot` (the boot menu) and
+#   then `nixos-rebuild test --specialisation sauron` (the running system):
 #   `switch` alone would turn it into the personal system until the next boot,
 #   so it refuses to.
 { config, lib, pkgs, self, ... }:
 
 let
-  name = "sudox";
-  # Boot into sudox unless told otherwise (`reboot-into personal`, or GRUB's
+  name = "sauron";
+  # Boot into sauron unless told otherwise (`reboot-into personal`, or GRUB's
   # menu).
   stationByDefault = true;
 
@@ -50,7 +50,7 @@ in
   assertions = [{
     # Inside the specialisation, config.specialisation is empty.
     assertion = config.isSpecialisation || builtins.attrNames config.specialisation == [ name ];
-    message = "sudox-station.nix: GRUB's default entry 1 is the only specialisation, ${name}.";
+    message = "sauron-station.nix: GRUB's default entry 1 is the only specialisation, ${name}.";
   }];
 
   boot.loader.grub.default = if stationByDefault then 1 else 0;
@@ -66,9 +66,9 @@ in
     };
   };
 
-  # Booted into sudox, `switch` to the personal system would stop sudox until
+  # Booted into sauron, `switch` to the personal system would stop sauron until
   # the next boot. (Its PATH has no coreutils: no cat.)
-  system.preSwitchChecks.stayOnSudox = ''
+  system.preSwitchChecks.stayOnSauron = ''
     if [ -e /etc/specialisation ] && [ "$(< /etc/specialisation)" = ${name} ] \
       && [ ! -e "$1/etc/specialisation" ] && { [ "$2" = switch ] || [ "$2" = test ]; }; then
       echo "Booted into ${name}, which this would stop. Instead:" >&2
@@ -78,43 +78,43 @@ in
     fi
   '';
 
-  # sudox's own user, only logged in on its boot.
-  users.users.sudox = {
+  # sauron's own user, only logged in on its boot.
+  users.users.sauron = {
     isNormalUser = true;
-    description = "sudox";
+    description = "sauron";
     extraGroups = [ "audio" "networkmanager" ];
     linger = false;
     openssh.authorizedKeys.keys = sshKeys;
   };
-  services.displayManager.sddm.settings.Users.HideUsers = "sudox";
+  services.displayManager.sddm.settings.Users.HideUsers = "sauron";
 
   users.users.greg.openssh.authorizedKeys.keys = sshKeys;
 
   specialisation.${name}.configuration = { config, ... }: {
-    imports = [ self.inputs.sudox.nixosModules.default ];
+    imports = [ self.inputs.sauron.nixosModules.default ];
 
-    # "NixOS - sudox" in GRUB's menu. Should this system install the boot
-    # loader itself (`nixos-rebuild switch --specialisation sudox`), it's the
+    # "NixOS - sauron" in GRUB's menu. Should this system install the boot
+    # loader itself (`nixos-rebuild switch --specialisation sauron`), it's the
     # first entry: the default then.
     boot.loader.grub.configurationName = name;
     boot.loader.grub.default = lib.mkForce 0;
     # Which boot this is, for scripts (Makefile, preSwitchChecks).
     environment.etc.specialisation.text = name;
 
-    # The broken built-in screen stays off: sudox shows on HDMI, whenever a
+    # The broken built-in screen stays off: sauron shows on HDMI, whenever a
     # screen is plugged in there.
     boot.kernelParams = [ "video=eDP-1:d" ];
 
-    # As on a sudonix (github.com/ericdallo/sudox, body/sudonix). Paid with an
-    # API key in /etc/sudox/secrets.env, or a ChatGPT subscription (`sudox
+    # As on a sauronix (github.com/ericdallo/sauron, body/sauronix). Paid with an
+    # API key in /etc/sauron/secrets.env, or a ChatGPT subscription (`sauron
     # login`), kept out of this config.
-    services.sudox = {
+    services.sauron = {
       enable = true;
-      user = "sudox";
-      # Tuned for this Core Ultra 7 155H, measured on it (sudox's
+      user = "sauron";
+      # Tuned for this Core Ultra 7 155H, measured on it (sauron's
       # plans/voice.md): Parakeet in fp32 hears more on its own mics (14 of
       # 15 against 12 of 15), for ~2.6 GB more (two of them, with partials),
-      # and with 4 threads it's as fast as int8 with 2. sudox's voice, Pocket
+      # and with 4 threads it's as fast as int8 with 2. sauron's voice, Pocket
       # TTS's deep-calm on 24 layers, runs on its 6 performance cores: 0.5 s
       # per second of speech, its first sound in 0.1 s (6 were also the
       # fastest for the 6-layer model, of 2, 4 and 6).
@@ -126,11 +126,11 @@ in
           tts.threads = 6;
         };
       };
-      # The volume, how the machine is doing, and a shell (as sudox, who can
+      # The volume, how the machine is doing, and a shell (as sauron, who can
       # use sudo).
       hands.enable = true;
       # Music through its speaker, or a Bluetooth speaker paired with it:
-      # sudox-music, its player, in sudox's session (sudox's body/README.md,
+      # sauron-music, its player, in sauron's session (sauron's body/README.md,
       # "Music").
       music.enable = true;
       # Shown by cage, below, rather than by a desktop session.
@@ -139,11 +139,11 @@ in
         user = null;
       };
       settings.skin.captions = true;
-      # Once nothing happened for a while, sudox stays on its screen, dimmed,
-      # rather than going dark (sudox's skins/station/README.md, "Its screen").
+      # Once nothing happened for a while, sauron stays on its screen, dimmed,
+      # rather than going dark (sauron's skins/station/README.md, "Its screen").
       settings.skin.screenOff = "dim";
-      # Updates when asked (by voice, on its screen, or `sudox update`): this
-      # flake with sudox's input at the latest push, built as greg, switched
+      # Updates when asked (by voice, on its screen, or `sauron update`): this
+      # flake with sauron's input at the latest push, built as greg, switched
       # to staying in this specialisation.
       update = {
         enable = true;
@@ -153,7 +153,7 @@ in
 
     # Home Assistant, for the lights: NovaDigital's, on Tuya's cloud, which
     # its Tuya integration reaches with the Smart Life app's account (a QR
-    # code). sudox turns them on and off through its MCP server (sudox's
+    # code). sauron turns them on and off through its MCP server (sauron's
     # brain/README.md, "Home Assistant"). Its page is on port 8123. Without
     # default_config, whose Bluetooth would scan with the adapter the
     # speaker plays through, nor its cloud, cameras, USB and DHCP: only
@@ -175,37 +175,37 @@ in
         mobile_app = { };
         my = { };
         sun = { };
-        # Says where it is on the network, for sudox to find it.
+        # Says where it is on the network, for sauron to find it.
         zeroconf = { };
       };
     };
     networking.firewall.allowedTCPPorts = [ 8123 ];
-    # sudox-voice, on the same CPU, comes first, as with sudox-music.
+    # sauron-voice, on the same CPU, comes first, as with sauron-music.
     systemd.services.home-assistant.serviceConfig.CPUWeight = 50;
 
-    users.users.sudox = {
+    users.users.sauron = {
       extraGroups = [ "wheel" ];
-      # Its session (PipeWire, sudox-voice, its hands) starts at boot, with or
+      # Its session (PipeWire, sauron-voice, its hands) starts at boot, with or
       # without a screen, and outlives the kiosk's.
       linger = lib.mkForce true;
     };
     security.sudo.extraRules = [{
-      users = [ "sudox" ];
+      users = [ "sauron" ];
       commands = [{
         command = "ALL";
         options = [ "NOPASSWD" ];
       }];
     }];
 
-    # Nothing but sudox's skin on the screen, logged in as sudox: a kiosk.
+    # Nothing but sauron's skin on the screen, logged in as sauron: a kiosk.
     services.cage = {
       enable = true;
-      user = "sudox";
+      user = "sauron";
       # pam_systemd gives the session CAP_WAKE_ALARM (ambient), and WebKit's
       # sandbox (bubblewrap) won't start with it: the skin goes without.
-      program = pkgs.writeShellScript "sudox-skin-kiosk" ''
+      program = pkgs.writeShellScript "sauron-skin-kiosk" ''
         exec ${pkgs.util-linux}/bin/setpriv --inh-caps=-all --ambient-caps=-all -- \
-          ${config.services.sudox.skins.package}/bin/sudox-station ${config.environment.variables.SUDOX_URL}
+          ${config.services.sauron.skins.package}/bin/sauron-station ${config.environment.variables.SAURON_URL}
       '';
       # No window decorations; the screen plugged in last shows it; and
       # Ctrl+Alt+F2 still reaches a console.
@@ -224,10 +224,10 @@ in
     services.displayManager.sddm.enable = lib.mkForce false;
     services.xserver.enable = lib.mkForce false;
 
-    # sudox speaks and listens through USB audio whenever some is plugged in
+    # sauron speaks and listens through USB audio whenever some is plugged in
     # (the speakerphone), rather than through HDMI or the built-in audio, at
     # 90% to begin with (WirePlumber's default is 40%).
-    services.pipewire.wireplumber.extraConfig."50-sudox-audio" = {
+    services.pipewire.wireplumber.extraConfig."50-sauron-audio" = {
       "monitor.alsa.rules" = [{
         matches = [
           { "node.name" = "~alsa_output.usb-.*"; }
@@ -250,17 +250,17 @@ in
     networking.networkmanager.wifi.powersave = false;
 
     # Plugged in for good: it may always turbo. auto-cpufreq's "auto" turns
-    # turbo on only under sustained load, too late for sudox's bursts (a
+    # turbo on only under sustained load, too late for sauron's bursts (a
     # second or so to write down what was said, or synthesize a sentence),
     # which then ran at 1.4 GHz: with turbo, Parakeet takes 0.10 s rather
-    # than 0.27 s, and sudox's first sentence 0.16 to 0.36 s rather than up
+    # than 0.27 s, and sauron's first sentence 0.16 to 0.36 s rather than up
     # to 0.73 s.
     services.auto-cpufreq.settings.charger.turbo = lib.mkForce "always";
     # But no faster than 2.4 GHz: with its lid closed it gets rid of little
-    # heat, and at full turbo it reached 97-106 °C seconds into sudox's
+    # heat, and at full turbo it reached 97-106 °C seconds into sauron's
     # answers, throttling down to 0.4 GHz, so long ones were made slower
     # than they play, and crackled. At 2.4 GHz three long answers back to
-    # back stayed unthrottled, at 0.55 s per second of speech (sudox's
+    # back stayed unthrottled, at 0.55 s per second of speech (sauron's
     # plans/voice.md, "Long answers"). Open, it could run faster.
     services.auto-cpufreq.settings.charger.scaling_max_freq = 2400000;
     # common-pc-laptop turns TLP on, which fights auto-cpufreq (see
@@ -293,7 +293,7 @@ in
     services.flatpak.enable = lib.mkForce false;
     services.samba.enable = lib.mkForce false;
     services.samba-wsdd.enable = lib.mkForce false;
-    # It would also run in sudox's session, sharing its screen.
+    # It would also run in sauron's session, sharing its screen.
     services.sunshine.enable = lib.mkForce false;
     systemd.user.services.sunshine.enable = lib.mkForce false;
     services.zscaler.enable = lib.mkForce false;

@@ -3,7 +3,7 @@
     "disko": {
       "inputs": {
         "nixpkgs": [
-          "sudox",
+          "sauron",
           "nixpkgs"
         ]
       },
@@ -224,9 +224,28 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-kernel": "nixpkgs-kernel",
         "nubank": "nubank",
+        "sauron": "sauron",
         "stable": "stable",
-        "sudox": "sudox",
         "zscaler-docker": "zscaler-docker"
+      }
+    },
+    "sauron": {
+      "inputs": {
+        "disko": "disko",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1797510843,
+        "narHash": "sha256-tA32QchumkGDKyjdO8Z1d1ykNUbdgFHuMNXRUBCfIQU=",
+        "owner": "ericdallo",
+        "repo": "sauron",
+        "rev": "980d4ec450718ab4cba7c53ebbd98d2079f12dbb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ericdallo",
+        "repo": "sauron",
+        "type": "github"
       }
     },
     "stable": {
@@ -242,25 +261,6 @@
         "owner": "NixOS",
         "ref": "nixos-25.11",
         "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "sudox": {
-      "inputs": {
-        "disko": "disko",
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1797455833,
-        "narHash": "sha256-EcmKglDNwCplYWmlE7XpZ3YQTndV19Jf+o8eUhMooQk=",
-        "owner": "ericdallo",
-        "repo": "sudox",
-        "rev": "f417989789b05734ca024be5eead0dbafab2595f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ericdallo",
-        "repo": "sudox",
         "type": "github"
       }
     },

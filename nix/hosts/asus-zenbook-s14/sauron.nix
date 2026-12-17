@@ -1,15 +1,15 @@
-# sudox on this laptop: a sudox of its own (the station's is another, with
-# its own memory), its eye on waybar after the drive module (sudox's
+# sauron on this laptop: a sauron of its own (the station's is another, with
+# its own memory), its eye on waybar after the drive module (sauron's
 # skins/desktop/README.md), listening only when asked: a click on the eye,
 # or Super+Shift+S (hypr/hyprland.conf). No wake word: the station, in the
-# same room, would answer too. Signed in with `sudox login` (a ChatGPT
+# same room, would answer too. Signed in with `sauron login` (a ChatGPT
 # subscription), its tokens in its state directory.
 { self, ... }:
 
 {
-  imports = [ self.inputs.sudox.nixosModules.default ];
+  imports = [ self.inputs.sauron.nixosModules.default ];
 
-  services.sudox = {
+  services.sauron = {
     enable = true;
     # greg's session has the mic, the speaker and the bar.
     user = "greg";

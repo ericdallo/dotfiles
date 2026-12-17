@@ -14,8 +14,8 @@ in
   imports = [
     ../../configuration.nix
     ../../configurations/nubank.nix
-    # sudox, its eye on the bar.
-    ./sudox.nix
+    # sauron, its eye on the bar.
+    ./sauron.nix
     # Microcode, and the `hardware.intelgpu.*` options configurations/
     # hardware.nix sets. Unlike the other hosts, NOT common-pc-laptop: it
     # turns TLP on, which fights auto-cpufreq and would take over from the
