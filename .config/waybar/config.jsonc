@@ -12,6 +12,7 @@
     "custom/vpn",
     "custom/tailscale",
     "custom/drive",
+    "cffi/sudox",
   ],
   "modules-center": [
     "clock",
@@ -99,6 +100,12 @@
     "interval": 5,
     "exec": "~/.config/waybar/drive.sh",
     "on-click": "exec ~/.config/waybar/drive.sh toggle",
+  },
+  // sudox's eye (services.sudox.skins.desktop): click to talk, right-click
+  // for its panel, middle-click for its mic. Its colors are in style.css.
+  "cffi/sudox": {
+    "module_path": "/run/current-system/sw/lib/waybar/sudox.so",
+    "size": 24,
   },
   "clock": {
     "format": "{:%H:%M}",

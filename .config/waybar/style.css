@@ -52,6 +52,16 @@ window#waybar {
 #custom-tailscale.off { color: @white; }
 #custom-tailscale.on { color: @cyan; }
 
+/* sudox's eye (cffi/sudox): in the color of what it's doing, as on its
+   station's screen, its top border too. */
+#sudox { border-top-color: @foreground; }
+#sudox.hearing, #sudox.awake, #sudox.asked, #sudox.following, #sudox.pleased { color: @green; border-top-color: @green; }
+#sudox.thinking, #sudox.still, #sudox.tool { color: @purple; border-top-color: @purple; }
+#sudox.answering, #sudox.speaking { color: @pink; border-top-color: @pink; }
+#sudox.error { color: @red; border-top-color: @red; }
+#sudox.no-mic, #sudox.login, #sudox.deaf, #sudox.ringing { color: @orange; border-top-color: @orange; }
+#sudox.muted, #sudox.offline, #sudox.loading, #sudox.restarting { color: @comment; border-top-color: @comment; }
+
 #custom-cpu { border-top-color: @white; }
 #custom-memory { border-top-color: @white; }
 #custom-wifi { border-top-color: @yellow; }

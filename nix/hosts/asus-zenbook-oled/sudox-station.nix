@@ -134,13 +134,13 @@ in
       # "Music").
       music.enable = true;
       # Shown by cage, below, rather than by a desktop session.
-      skin = {
+      skins.station = {
         enable = true;
         user = null;
       };
       settings.skin.captions = true;
       # Once nothing happened for a while, sudox stays on its screen, dimmed,
-      # rather than going dark (sudox's skin/README.md, "Its screen").
+      # rather than going dark (sudox's skins/station/README.md, "Its screen").
       settings.skin.screenOff = "dim";
       # Updates when asked (by voice, on its screen, or `sudox update`): this
       # flake with sudox's input at the latest push, built as greg, switched
@@ -205,7 +205,7 @@ in
       # sandbox (bubblewrap) won't start with it: the skin goes without.
       program = pkgs.writeShellScript "sudox-skin-kiosk" ''
         exec ${pkgs.util-linux}/bin/setpriv --inh-caps=-all --ambient-caps=-all -- \
-          ${lib.getExe config.services.sudox.skin.package} ${config.environment.variables.SUDOX_URL}
+          ${config.services.sudox.skins.package}/bin/sudox-station ${config.environment.variables.SUDOX_URL}
       '';
       # No window decorations; the screen plugged in last shows it; and
       # Ctrl+Alt+F2 still reaches a console.

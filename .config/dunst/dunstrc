@@ -32,6 +32,9 @@ startup_notification = false
 sticky_history = yes
 transparency = 5
 word_wrap = yes
+# A click does what a notification offers (sudox's: open its answer in its
+# panel), and closes it.
+mouse_left_click = do_action, close_current
 
 [urgency_low]
 background = "#1E2029"
