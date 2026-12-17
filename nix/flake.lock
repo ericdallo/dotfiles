@@ -235,11 +235,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797510843,
-        "narHash": "sha256-tA32QchumkGDKyjdO8Z1d1ykNUbdgFHuMNXRUBCfIQU=",
+        "lastModified": 1797526129,
+        "narHash": "sha256-RMJCDILXAu/Ky39j8D3mL6KRDdgc9iPgHscdYqfXU3Q=",
         "owner": "ericdallo",
         "repo": "sauron",
-        "rev": "980d4ec450718ab4cba7c53ebbd98d2079f12dbb",
+        "rev": "736550352ea74fc7bf81c37afbdedace662b2e6d",
         "type": "github"
       },
       "original": {
